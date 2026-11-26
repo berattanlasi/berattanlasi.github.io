@@ -79,7 +79,6 @@ html[data-theme="light"] :is(
     .destination-card__badge,
     .masonry-item__overlay,
     .masonry-item__zoom,
-    .about-photo figcaption,
     .code-window
   ) {
   --text: #f4f5f8;
@@ -1496,41 +1495,82 @@ html[data-theme="light"] .theme-toggle__moon {
   line-height: 1.8;
 }
 
-.about-photo {
-  position: relative;
-  margin: 0;
-  aspect-ratio: 4 / 5;
+/* Fotoğraf yerine "At a glance" bilgi kartı */
+.about-card {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 32px;
   border-radius: 28px;
-  overflow: hidden;
   border: 1px solid var(--border-strong);
+  background: var(--card);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
   box-shadow: var(--shadow), 0 0 90px -30px rgba(124, 108, 255, 0.6);
+  overflow: hidden;
 }
 
-.about-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: grayscale(1) contrast(1.05);
-}
-
-.about-photo figcaption {
+/* Üstte ince gradyan şerit */
+.about-card::after {
+  content: "";
   position: absolute;
-  left: 16px;
-  bottom: 16px;
-  display: inline-flex;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--grad);
+}
+
+.about-card__label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.about-card__list {
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.about-card__list li {
+  display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
-  border-radius: 999px;
-  background: rgba(5, 6, 10, 0.7);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  font-size: 0.85rem;
+  gap: 14px;
+}
+
+.about-card__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface-strong);
+  color: var(--accent);
+}
+
+.about-card__list small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.about-card__list strong {
+  display: block;
+  color: var(--text);
+  font-size: 1rem;
   font-weight: 600;
 }
 
-.about-photo figcaption .icon {
-  color: var(--accent);
+.about-card__cta {
+  position: relative;
+  z-index: 3;
+  align-self: flex-start;
 }
 
 .pillars {
@@ -2946,9 +2986,8 @@ body.is-modal-open {
     width: min(340px, 84vw);
   }
 
-  .about-photo {
-    max-width: 420px;
-    order: -1;
+  .about-card {
+    max-width: 520px;
   }
 
   .sidebar {
@@ -4408,7 +4447,6 @@ body.is-modal-open {
 /* Profil fotoğrafının arka planı şeffaf: arkasında temanın zemin rengi görünür
    (açık temada açık, koyu temada koyu) */
 .brand__photo,
-.about-photo img,
 .chat-widget__avatar img,
 .post-meta__author img,
 .author-card img {

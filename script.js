@@ -1116,6 +1116,12 @@ const renderAbout = () => {
     "Photography",
     "Travel writing",
   ];
+  const glance = [
+    { icon: icons.pin, label: "Based in", value: "Istanbul, Türkiye" },
+    { icon: icons.code, label: "Building with", value: "HTML, CSS & JavaScript" },
+    { icon: icons.pen, label: "Writing about", value: "Topkapi Palace & Miniaturk" },
+    { icon: icons.camera, label: "Capturing", value: "Stone, shadows & small worlds" },
+  ];
 
   main.innerHTML = `
     <section class="about-hero container" id="about">
@@ -1139,10 +1145,25 @@ const renderAbout = () => {
         </p>
         ${renderSocialRow()}
       </div>
-      <figure class="about-photo">
-        <img id="about-avatar" src="${profileImage}" alt="Portrait of Berat Tanlasi" decoding="async" />
-        <figcaption>${icons.pin} Based in Istanbul</figcaption>
-      </figure>
+      <aside class="about-card spot" aria-label="At a glance">
+        <p class="about-card__label">At a glance</p>
+        <ul class="about-card__list">
+          ${glance
+            .map(
+              (item) => `
+                <li>
+                  <span class="about-card__icon">${item.icon}</span>
+                  <span>
+                    <small>${item.label}</small>
+                    <strong>${item.value}</strong>
+                  </span>
+                </li>
+              `,
+            )
+            .join("")}
+        </ul>
+        <a class="button about-card__cta" href="#contact">Say hello ${icons.arrowRight}</a>
+      </aside>
     </section>
 
     <section class="home-section container">
@@ -1173,8 +1194,6 @@ const renderAbout = () => {
       ${renderCta()}
     </section>
   `;
-
-  setImageWithFallback(document.getElementById("about-avatar"), profileImage, fallbackProfileImage);
 };
 
 // ==================== TRAVEL MAP (MapLibre + OpenFreeMap) ====================
